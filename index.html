@@ -170,7 +170,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     /* Pendar langit di atas halaman — warna & kekuatannya ikut fase waktu */
@@ -525,6 +525,23 @@
   }
   .buletin p { color: var(--tinta-2); margin: 0; font-size: 15px; max-width: 46ch; }
   .buletin .sub-row input { background: var(--kertas); }
+
+  /* ---- Penyesuaian layar kecil (smartphone) ---- */
+  @media (max-width: 640px) {
+    .topbar .wrap { flex-wrap: wrap; gap: 4px 12px; }
+    .topbar .edisi { white-space: normal; line-height: 1.6; order: 3; flex-basis: 100%; }
+    .topbar .spacer { display: none; }
+    .topbar .theme-btn { margin-left: auto; }
+    .masthead { padding-top: 26px; }
+    .hero { padding: 16px 0 24px; gap: 22px; }
+    .rubrik-nav { gap: 0 18px; }
+    .lead { padding: 26px 0; gap: 28px; }
+    .grid { padding: 26px 0 32px; gap: 28px; }
+    .segmen .wrap, .etika .wrap { padding-top: 38px; padding-bottom: 42px; }
+    .buletin .wrap { padding-top: 34px; padding-bottom: 34px; }
+    footer .cols { flex-direction: column; }
+    footer nav { text-align: left; }
+  }
 
   /* ---- Footer ---- */
   footer { padding: 32px 0 58px; }
