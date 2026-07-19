@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kh.AI — Media AI Indonesia</title>
+<meta name="description" content="Kh.AI merangkum perkembangan AI dunia dalam Bahasa Indonesia yang mudah dipahami — ditulis ulang orisinal dari sumber terverifikasi, dengan atribusi jujur. Gratis, satu email setiap pekan.">
+<!-- og: ganti URL saat domain final -->
+<meta property="og:title" content="Kh.AI — Media AI Indonesia">
+<meta property="og:description" content="Kabar AI dunia dalam Bahasa Indonesia yang mudah dipahami. Ringkas, jelas, selalu dengan sumber.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23C7501F'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='900' fill='%23FFF8EF' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+  /* Libre Franklin variable (100–900), latin subset, self-hosted — headline face
+     warisan Franklin Gothic. Dipakai untuk judul saja; teks panjang memakai
+     system font humanis yang paling terbaca lintas umur. */
+  @font-face {
+    font-family: "Libre Franklin";
+    src: url("fonts/librefranklin-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ---- Token system v4: "pagi yang cerah" ----
+     Psikologi baca: kertas krem hangat (bukan putih murni) mengurangi silau;
+     tinta cokelat gelap (bukan hitam pekat) menurunkan kontras ke zona nyaman
+     ~10:1 — masih AAA, tidak melelahkan. Aksen jingga fajar = optimis, hangat,
+     tanpa sinyal "bahaya" seperti merah tua. */
+  :root {
+    --kertas:      #FBF6EC;
+    --kertas-2:    #F4EBDC;
+    --tinta:       #3A342C;   /* teks panjang: cokelat gelap, bukan #000 */
+    --tinta-judul: #2B2620;   /* judul boleh sedikit lebih pekat */
+    --tinta-2:     #6B6459;
+    --tinta-3:     #8A8375;
+    --garis:       #E9E0CF;
+    --garis-2:     #D6CCB8;
+    --aksen:       #C7501F;   /* jingga fajar — tombol, tanda */
+    --aksen-teks:  #AC4318;   /* varian gelap utk teks kecil (kontras aman) */
+    --aksen-2:     #F0BE9A;   /* jingga pudar utk ilustrasi */
+    --aksen-tint:  #F9E9D8;
+    --blok:        #463D2F;   /* panel "kopi susu" — hangat, bukan hitam */
+    --blok-teks:   #F5EFE3;
+    --blok-teks-2: #CFC5B2;
+    --blok-garis:  #5D5341;
+    --cahaya:      #FFE9B8;   /* warna pendar langit di atas halaman */
+    --cahaya-pct:  26%;       /* kekuatan pendar */
+    --ff-display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+    --ff-body: "Seravek", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --ff-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Malam yang hangat: cokelat tua, bukan biru-hitam — lebih nyaman
+         untuk mata di ruangan redup. Teks krem lembut, bukan putih murni. */
+      --kertas:      #211B13;
+      --kertas-2:    #2A2318;
+      --tinta:       #E9E1D2;
+      --tinta-judul: #F3ECDD;
+      --tinta-2:     #B5AC9B;
+      --tinta-3:     #877F6F;
+      --garis:       #38301F;
+      --garis-2:     #4A4029;
+      --aksen:       #EF8A4E;
+      --aksen-teks:  #F09B66;
+      --aksen-2:     #6E4326;
+      --aksen-tint:  #3A2A1A;
+      --blok:        #171209;
+      --blok-teks:   #F0E9DA;
+      --blok-teks-2: #B7AE9C;
+      --blok-garis:  #352C1B;
+      --cahaya:      #8FA8C8;  /* sinar bulan tipis */
+      --cahaya-pct:  10%;
+    }
+  }
+
+  /* ---- Warna mengikuti matahari (mode Otomatis) ----
+     JS membaca jam lokal pembaca dan memasang data-waktu di <html>.
+     Enam fase: fajar → pagi → siang → sore → senja → malam.
+     Blok ini sengaja SETELAH media query agar fase waktu menang atas
+     preferensi OS saat mode Otomatis aktif. */
+
+  :root[data-waktu="fajar"] {   /* 05.00–06.59 — langit merah muda lembut */
+    --kertas: #F9ECE3; --kertas-2: #F2E0D0;
+    --tinta: #3E362D; --tinta-judul: #2E2721; --tinta-2: #6F6659; --tinta-3: #8D8374;
+    --garis: #EADCC9; --garis-2: #D8C7AF;
+    --aksen: #C25837; --aksen-teks: #A84A2C; --aksen-2: #EFC0A6; --aksen-tint: #F7E3D4;
+    --blok: #463D2F; --blok-teks: #F5EFE3; --blok-teks-2: #CFC5B2; --blok-garis: #5D5341;
+    --cahaya: #F5B98F; --cahaya-pct: 34%;
+  }
+  :root[data-waktu="pagi"] {    /* 07.00–10.59 — terang bercahaya, sinar mentari */
+    --kertas: #FDF7E7; --kertas-2: #F7EDD3;
+    --tinta: #3A342C; --tinta-judul: #2B2620; --tinta-2: #6B6459; --tinta-3: #8A8375;
+    --garis: #ECE0C4; --garis-2: #DACBA6;
+    --aksen: #C7501F; --aksen-teks: #AC4318; --aksen-2: #F2C089; --aksen-tint: #FAE8CB;
+    --blok: #463D2F; --blok-teks: #F5EFE3; --blok-teks-2: #CFC5B2; --blok-garis: #5D5341;
+    --cahaya: #FFD98F; --cahaya-pct: 44%;
+  }
+  :root[data-waktu="siang"] {   /* 11.00–14.59 — paling terang, langit bersih */
+    --kertas: #FCFAF3; --kertas-2: #F3EFE2;
+    --tinta: #3A342C; --tinta-judul: #2B2620; --tinta-2: #6B6459; --tinta-3: #8A8375;
+    --garis: #E7E1CE; --garis-2: #D5CDB6;
+    --aksen: #BF4E1E; --aksen-teks: #A64317; --aksen-2: #EFBE97; --aksen-tint: #F8ECDA;
+    --blok: #463D2F; --blok-teks: #F5EFE3; --blok-teks-2: #CFC5B2; --blok-garis: #5D5341;
+    --cahaya: #FFF3C4; --cahaya-pct: 20%;
+  }
+  :root[data-waktu="sore"] {    /* 15.00–17.59 — jam emas */
+    --kertas: #F9EFDB; --kertas-2: #F2E4C8;
+    --tinta: #3D352A; --tinta-judul: #2D2720; --tinta-2: #6E6455; --tinta-3: #8C8070;
+    --garis: #E9DBBC; --garis-2: #D7C49D;
+    --aksen: #B7511B; --aksen-teks: #9E4516; --aksen-2: #EDBE8C; --aksen-tint: #F6E5C8;
+    --blok: #43392A; --blok-teks: #F5EFE3; --blok-teks-2: #CFC5B2; --blok-garis: #5A4E3B;
+    --cahaya: #F8CE8B; --cahaya-pct: 48%;
+  }
+  :root[data-waktu="senja"] {   /* 18.00–19.29 — matahari terbenam, bara hangat */
+    --kertas: #33261B; --kertas-2: #3D2E20;
+    --tinta: #F0E5D4; --tinta-judul: #F7EEDE; --tinta-2: #C4B49E; --tinta-3: #93856F;
+    --garis: #4A3927; --garis-2: #5C4830;
+    --aksen: #F08C4C; --aksen-teks: #F49E63; --aksen-2: #7A4A28; --aksen-tint: #422E1D;
+    --blok: #1E1610; --blok-teks: #F0E9DA; --blok-teks-2: #B7AE9C; --blok-garis: #3B3020;
+    --cahaya: #E8793E; --cahaya-pct: 30%;
+  }
+  :root[data-waktu="malam"] {   /* 19.30–04.59 — cokelat malam + sinar bulan */
+    --kertas: #211B13; --kertas-2: #2A2318;
+    --tinta: #E9E1D2; --tinta-judul: #F3ECDD; --tinta-2: #B5AC9B; --tinta-3: #877F6F;
+    --garis: #38301F; --garis-2: #4A4029;
+    --aksen: #EF8A4E; --aksen-teks: #F09B66; --aksen-2: #6E4326; --aksen-tint: #3A2A1A;
+    --blok: #171209; --blok-teks: #F0E9DA; --blok-teks-2: #B7AE9C; --blok-garis: #352C1B;
+    --cahaya: #8FA8C8; --cahaya-pct: 10%;
+  }
+
+  :root[data-theme="light"] {
+    --kertas:      #FBF6EC;
+    --kertas-2:    #F4EBDC;
+    --tinta:       #3A342C;
+    --tinta-judul: #2B2620;
+    --tinta-2:     #6B6459;
+    --tinta-3:     #8A8375;
+    --garis:       #E9E0CF;
+    --garis-2:     #D6CCB8;
+    --aksen:       #C7501F;
+    --aksen-teks:  #AC4318;
+    --aksen-2:     #F0BE9A;
+    --aksen-tint:  #F9E9D8;
+    --blok:        #463D2F;
+    --blok-teks:   #F5EFE3;
+    --blok-teks-2: #CFC5B2;
+    --blok-garis:  #5D5341;
+  }
+  :root[data-theme="dark"] {
+    --kertas:      #211B13;
+    --kertas-2:    #2A2318;
+    --tinta:       #E9E1D2;
+    --tinta-judul: #F3ECDD;
+    --tinta-2:     #B5AC9B;
+    --tinta-3:     #877F6F;
+    --garis:       #38301F;
+    --garis-2:     #4A4029;
+    --aksen:       #EF8A4E;
+    --aksen-teks:  #F09B66;
+    --aksen-2:     #6E4326;
+    --aksen-tint:  #3A2A1A;
+    --blok:        #171209;
+    --blok-teks:   #F0E9DA;
+    --blok-teks-2: #B7AE9C;
+    --blok-garis:  #352C1B;
+    --cahaya:      #8FA8C8;
+    --cahaya-pct:  10%;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    /* Pendar langit di atas halaman — warna & kekuatannya ikut fase waktu */
+    background:
+      radial-gradient(110% 520px at 50% -80px,
+        color-mix(in srgb, var(--cahaya) var(--cahaya-pct), transparent),
+        transparent 72%) no-repeat,
+      var(--kertas);
+    transition: background .8s ease;
+    color: var(--tinta);
+    font-family: var(--ff-body);
+    font-size: 17px;          /* nyaman utk semua umur (riset: 40+ perlu ~120%) */
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--aksen-teks); }
+  :focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; border-radius: 2px; }
+
+  .kicker {
+    font-family: var(--ff-mono);
+    font-size: 11.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--aksen-teks);
+    font-weight: 700;
+  }
+  .byline {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    letter-spacing: .04em;
+    color: var(--tinta-3);
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 { color: var(--tinta-judul); }
+
+  /* ---- Topbar ---- */
+  .topbar { border-top: 4px solid var(--aksen); border-bottom: 1px solid var(--garis); }
+  .topbar .wrap {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 10px; padding-bottom: 10px;
+    font-family: var(--ff-mono);
+    font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--tinta-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .topbar .edisi {
+    color: var(--aksen-teks);
+    border: 1px solid currentColor;
+    padding: 1px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .topbar .spacer { flex: 1; }
+  .theme-btn {
+    font-family: var(--ff-mono); font-size: 11.5px; letter-spacing: .08em;
+    background: none; border: 1px solid var(--garis-2); border-radius: 2px;
+    color: var(--tinta-2); padding: 4px 12px; cursor: pointer; text-transform: uppercase;
+  }
+  .theme-btn:hover { border-color: var(--aksen); color: var(--aksen-teks); }
+
+  /* ---- Masthead + hero signup ---- */
+  .masthead { padding: 38px 0 0; }
+  .brand {
+    font-family: var(--ff-display);
+    font-weight: 900;
+    font-size: clamp(54px, 9.5vw, 104px);
+    line-height: .92;
+    letter-spacing: -.035em;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  /* ---- Logo animasi ----
+     Urutan: huruf naik satu-satu dari bawah → kotak jingga jatuh menstempel
+     wordmark → kilau sekali (matahari terbit). Idle: kotak "berdetak" —
+     berputar 90° tiap 8 detik, senada dengan tema situs-ikut-waktu. */
+  .brand .huruf {
+    display: inline-block;
+    animation: logo-naik .65s cubic-bezier(.2,.85,.25,1) backwards;
+  }
+  .brand .huruf:nth-of-type(1) { animation-delay: .05s; }
+  .brand .huruf:nth-of-type(2) { animation-delay: .13s; }
+  .brand .huruf:nth-of-type(3) { animation-delay: .21s; }
+  .brand .huruf:nth-of-type(4) { animation-delay: .29s; }
+  @keyframes logo-naik {
+    from { transform: translateY(.4em); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .brand .kotak {
+    display: inline-block;
+    width: .13em; height: .13em;
+    background: var(--aksen);
+    margin: 0 .045em;
+    animation:
+      logo-jatuh .55s .6s cubic-bezier(.34,1.45,.5,1) backwards,
+      logo-kilau .9s 1.05s ease-out backwards,
+      logo-detak 8s 3s linear infinite;
+  }
+  @keyframes logo-jatuh {
+    from { transform: translateY(-1.4em) scale(.5); opacity: 0; }
+    70%  { transform: translateY(.08em)  scale(1.08); opacity: 1; }
+    to   { transform: translateY(0)      scale(1); opacity: 1; }
+  }
+  @keyframes logo-kilau {
+    from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aksen) 55%, transparent); }
+    to   { box-shadow: 0 0 .55em .35em transparent; }
+  }
+  @keyframes logo-detak {
+    0%, 94%  { transform: rotate(0deg); }
+    100%     { transform: rotate(90deg); }
+  }
+  .brand:hover .kotak { animation: logo-putar .5s cubic-bezier(.3,1.3,.4,1); }
+  @keyframes logo-putar { to { transform: rotate(180deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .brand .huruf, .brand .kotak { animation: none; }
+  }
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end;
+    padding: 22px 0 32px;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; align-items: start; } }
+  .hero .pitch {
+    font-family: var(--ff-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2.9vw, 27px);
+    line-height: 1.3;
+    letter-spacing: -.012em;
+    margin: 0;
+    max-width: 26ch;
+    text-wrap: balance;
+    color: var(--tinta-judul);
+  }
+  .hero .pitch em { font-style: normal; color: var(--aksen-teks); }
+  .hero-form p { margin: 0 0 12px; font-size: 15px; color: var(--tinta-2); }
+  .sub-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sub-row input {
+    font: 16px var(--ff-body);
+    flex: 1; min-width: 200px;
+    padding: 13px 15px;
+    border: 1px solid var(--garis-2); border-radius: 4px;
+    background: var(--kertas); color: var(--tinta);
+  }
+  .sub-row input::placeholder { color: var(--tinta-3); }
+  .sub-row button {
+    font: 700 14px var(--ff-display); letter-spacing: .05em; text-transform: uppercase;
+    padding: 13px 26px; border: none; border-radius: 4px;
+    background: var(--aksen); color: #FFF8EF; cursor: pointer;
+  }
+  .sub-row button:hover { filter: brightness(1.08); }
+  .sub-note {
+    font-family: var(--ff-mono); font-size: 11.5px; color: var(--tinta-3);
+    margin: 10px 0 0;
+  }
+  .rubrik-nav {
+    display: flex; flex-wrap: wrap; gap: 0 28px;
+    border-top: 1px solid var(--tinta-judul);
+    border-bottom: 1px solid var(--garis);
+  }
+  .rubrik-nav a {
+    font-family: var(--ff-display); font-weight: 700;
+    font-size: 14px; letter-spacing: .05em; text-transform: uppercase;
+    padding: 11px 0 9px;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .rubrik-nav a:hover { border-bottom-color: var(--aksen); color: var(--tinta-judul); }
+  /* Segmen format (Khatam / Know-How / Knowledge Hub) — dibedakan dari rubrik topik */
+  .rubrik-nav .pisah { width: 1px; align-self: stretch; margin: 8px 0; background: var(--garis-2); }
+  .rubrik-nav a.seg { color: var(--aksen-teks); }
+  .rubrik-nav a.seg:hover { color: var(--aksen-teks); border-bottom-color: var(--aksen); }
+
+  /* ---- Segmen: tiga cara membaca Kh.AI ---- */
+  .segmen { border-top: 1px solid var(--garis-2); background: var(--kertas-2); }
+  .segmen .wrap { padding-top: 50px; padding-bottom: 56px; }
+  .segmen h2 {
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: clamp(24px, 3.6vw, 32px); letter-spacing: -.018em; line-height: 1.12;
+    margin: 10px 0 6px; text-wrap: balance;
+  }
+  .segmen .intro { color: var(--tinta-2); max-width: 58ch; margin: 0 0 28px; font-size: 15.5px; }
+  .segmen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .segmen-grid { grid-template-columns: 1fr; } }
+  .segmen-card {
+    background: var(--kertas);
+    border: 1px solid var(--garis);
+    border-top: 3px solid var(--aksen);
+    border-radius: 6px;
+    padding: 22px 22px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .segmen-card .nama {
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: 21px; letter-spacing: -.01em; text-transform: uppercase;
+    color: var(--tinta-judul);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .segmen-card .nama::before {
+    content: ""; width: 10px; height: 10px; background: var(--aksen); flex: none;
+  }
+  .segmen-card .untuk {
+    font-family: var(--ff-mono); font-size: 11.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--aksen-teks);
+  }
+  .segmen-card p { margin: 0; font-size: 14.5px; color: var(--tinta-2); flex: 1; }
+  .segmen-card .contoh {
+    font-size: 13.5px; color: var(--tinta-3); font-style: italic; flex: none;
+  }
+  .segmen-card a.lanjut {
+    font-family: var(--ff-display); font-weight: 700; font-size: 14px;
+    color: var(--aksen-teks); margin-top: 6px;
+  }
+  .segmen-card a.lanjut:hover { text-decoration: underline; }
+
+  /* ---- Ilustrasi flat editorial (placeholder CSS art per rubrik) ---- */
+  .thumb {
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--garis);
+    background: var(--kertas-2);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  .thumb::before, .thumb::after { content: ""; position: absolute; }
+  .t-riset::before  { width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--aksen); top: -18%; right: 8%; }
+  .t-riset::after   { width: 60%; height: 10%; background: var(--tinta-judul); bottom: 16%; left: -6%; transform: rotate(-8deg); }
+  .t-produk::before { width: 34%; height: 58%; background: var(--aksen-2); bottom: -6%; left: 12%; }
+  .t-produk::after  { width: 22%; aspect-ratio: 1; border-radius: 50%; background: var(--aksen); top: 14%; right: 20%; }
+  .t-kebijakan::before { width: 120%; height: 12%; background: var(--aksen); top: 30%; left: -10%; transform: rotate(6deg); }
+  .t-kebijakan::after  { width: 120%; height: 12%; background: var(--tinta-judul); top: 56%; left: -10%; transform: rotate(-4deg); }
+  .t-bisnis::before { width: 16%; height: 62%; background: var(--aksen); bottom: 0; left: 22%; }
+  .t-bisnis::after  { width: 16%; height: 38%; background: var(--tinta-judul); bottom: 0; left: 44%; }
+  .t-praktik::before { width: 44%; aspect-ratio: 1; background: var(--aksen-2); border-radius: 50% 0 50% 50%; top: 20%; left: 14%; }
+  .t-praktik::after  { width: 20%; aspect-ratio: 1; background: var(--aksen); top: 12%; right: 16%; }
+  .t-indonesia::before { width: 52%; aspect-ratio: 2; background: var(--aksen); border-radius: 999px 999px 0 0; bottom: 0; left: 24%; }
+  .t-indonesia::after  { width: 12%; aspect-ratio: 1; border-radius: 50%; background: var(--tinta-judul); top: 18%; left: 18%; }
+  .t-lead::before { width: 58%; aspect-ratio: 1; border-radius: 50%; background: var(--aksen); top: -30%; right: -10%; }
+  .t-lead::after  { width: 40%; height: 14%; background: var(--tinta-judul); bottom: 20%; left: 8%; transform: rotate(-6deg); }
+  .thumb .cap {
+    position: absolute; left: 12px; bottom: 10px; z-index: 1;
+    font-family: var(--ff-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--tinta-3);
+  }
+
+  /* ---- Lead: grid asimetris 7/5 ---- */
+  .lead {
+    display: grid; grid-template-columns: 7fr 5fr; gap: 40px;
+    padding: 38px 0;
+    border-bottom: 1px solid var(--garis-2);
+  }
+  @media (max-width: 820px) { .lead { grid-template-columns: 1fr; } }
+  .lead-story h2 {
+    font-family: var(--ff-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4.4vw, 40px);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    margin: 10px 0 14px;
+    text-wrap: balance;
+  }
+  .lead-story .standfirst {
+    font-size: 17.5px; line-height: 1.65;
+    color: var(--tinta-2);
+    max-width: 56ch;
+    margin: 0 0 12px;
+  }
+  .lead-story .thumb { margin-top: 20px; }
+
+  .kawat { border-left: 1px solid var(--garis-2); padding-left: 32px; }
+  @media (max-width: 820px) { .kawat { border-left: none; padding-left: 0; } }
+  .kawat-head {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+    padding-bottom: 12px; border-bottom: 3px solid var(--tinta-judul);
+    color: var(--tinta-judul);
+  }
+  .kawat-head .dot {
+    width: 9px; height: 9px; background: var(--aksen); border-radius: 50%;
+    animation: denyut 2.4s ease-in-out infinite;
+  }
+  @keyframes denyut { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .kawat-head .dot { animation: none; } }
+  .kawat ol { list-style: none; margin: 0; padding: 0; }
+  .kawat li { display: grid; grid-template-columns: 56px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--garis); }
+  .kawat time {
+    font-family: var(--ff-mono); font-size: 12.5px; color: var(--aksen-teks);
+    font-variant-numeric: tabular-nums; padding-top: 3px;
+  }
+  .kawat h3 {
+    font-family: var(--ff-display); font-weight: 600;
+    font-size: 16px; line-height: 1.4; letter-spacing: 0;
+    margin: 0; text-wrap: balance;
+  }
+
+  /* ---- Grid rubrik ---- */
+  .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 36px;
+    padding: 36px 0 44px;
+  }
+  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .card h3 {
+    font-family: var(--ff-display); font-weight: 700;
+    font-size: 19px; line-height: 1.3; letter-spacing: -.01em;
+    margin: 0; text-wrap: balance;
+  }
+  .card p { margin: 0; font-size: 15px; color: var(--tinta-2); }
+  .card:hover .thumb { border-color: var(--aksen); }
+
+  /* ---- Etika redaksi: panel kopi hangat (bukan hitam) ---- */
+  .etika { background: var(--blok); color: var(--blok-teks); }
+  .etika .wrap { padding-top: 54px; padding-bottom: 58px; }
+  /* label di panel gelap: aksen dicampur teks terang agar terbaca di semua fase waktu */
+  .etika .kicker { color: color-mix(in srgb, var(--aksen) 55%, var(--blok-teks)); }
+  .etika h2 {
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: clamp(26px, 4vw, 36px); letter-spacing: -.018em; line-height: 1.1;
+    margin: 10px 0 8px; text-wrap: balance;
+    color: var(--blok-teks);
+  }
+  .etika .intro { color: var(--blok-teks-2); max-width: 60ch; margin: 0 0 30px; font-size: 16px; }
+  .etika dl {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin: 0;
+  }
+  @media (max-width: 700px) { .etika dl { grid-template-columns: 1fr; } }
+  .etika .prinsip { border-top: 2px solid var(--blok-garis); padding-top: 14px; }
+  .etika dt {
+    font-family: var(--ff-display); font-weight: 700; font-size: 17.5px;
+    margin: 0 0 6px; color: var(--blok-teks);
+  }
+  .etika dd { margin: 0; font-size: 15px; line-height: 1.65; color: var(--blok-teks-2); }
+  .etika .disclosure {
+    margin-top: 34px; padding-top: 16px; border-top: 2px solid var(--aksen);
+    font-family: var(--ff-mono); font-size: 12.5px; line-height: 1.7;
+    color: var(--blok-teks-2); max-width: 76ch;
+  }
+
+  /* ---- Ajakan kedua (bawah) ---- */
+  .buletin { border-bottom: 1px solid var(--garis-2); background: var(--aksen-tint); }
+  .buletin .wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;
+    padding-top: 48px; padding-bottom: 48px;
+  }
+  @media (max-width: 760px) { .buletin .wrap { grid-template-columns: 1fr; } }
+  .buletin h2 {
+    font-family: var(--ff-display); font-weight: 800;
+    font-size: clamp(22px, 3.4vw, 29px); letter-spacing: -.015em; line-height: 1.15;
+    margin: 8px 0 8px; text-wrap: balance;
+  }
+  .buletin p { color: var(--tinta-2); margin: 0; font-size: 15px; max-width: 46ch; }
+  .buletin .sub-row input { background: var(--kertas); }
+
+  /* ---- Footer ---- */
+  footer { padding: 32px 0 58px; }
+  footer .cols {
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    font-size: 14px; color: var(--tinta-2);
+  }
+  footer .brand-sm {
+    font-family: var(--ff-display); font-weight: 900; font-size: 20px;
+    letter-spacing: -.02em; text-transform: uppercase; color: var(--tinta-judul);
+  }
+  footer .brand-sm .kotak { display: inline-block; width: .13em; height: .13em; background: var(--aksen); margin: 0 .05em; }
+  footer nav { display: flex; flex-direction: column; gap: 5px; text-align: right; }
+  footer nav a:hover { color: var(--aksen-teks); }
+  footer .fine {
+    margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--garis);
+    font-family: var(--ff-mono); font-size: 11.5px; line-height: 1.7; color: var(--tinta-3);
+    max-width: 86ch;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span id="dateline">Media AI Indonesia</span>
+    <span class="spacer"></span>
+    <span class="edisi">Pratinjau — edisi perdana Agustus 2026</span>
+    <button class="theme-btn" id="themeToggle" aria-label="Ganti tema terang/gelap">Tema</button>
+  </div>
+</div>
+
+<header class="wrap masthead">
+  <h1 class="brand"><span class="huruf">K</span><span class="huruf">h</span><span class="kotak" aria-hidden="true"></span><span style="position:absolute;left:-9999px">.</span><span class="huruf">A</span><span class="huruf">I</span></h1>
+
+  <div class="hero">
+    <p class="pitch">Kabar AI dunia, dalam Bahasa Indonesia yang mudah dipahami. <em>Ringkas, jelas, selalu dengan sumber.</em></p>
+    <div class="hero-form">
+      <p>Gratis, satu email setiap pekan. Jadilah pembaca pertama Kh.AI.</p>
+      <!-- TODO: sambungkan ke provider (Buttondown/Substack/Mailerlite) sebelum publish -->
+      <form class="sub-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Terdaftar';">
+        <input type="email" placeholder="nama@email.com" aria-label="Alamat email" required>
+        <button type="submit">Daftar</button>
+      </form>
+      <p class="sub-note">Buletin mulai bersama edisi perdana — Agustus 2026.</p>
+    </div>
+  </div>
+
+  <nav class="rubrik-nav" aria-label="Rubrik dan segmen">
+    <a href="#riset">Riset</a>
+    <a href="#produk">Produk</a>
+    <a href="#kebijakan">Kebijakan</a>
+    <a href="#bisnis">Bisnis</a>
+    <a href="#indonesia">Indonesia</a>
+    <span class="pisah" aria-hidden="true"></span>
+    <a href="#khatam" class="seg">Khatam</a>
+    <a href="#knowhow" class="seg">Know-How</a>
+    <a href="#hub" class="seg">Knowledge Hub</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- PLACEHOLDER CONTENT: ganti dengan artikel perdana sebelum publish -->
+  <div class="wrap lead" id="terbaru">
+    <article class="lead-story">
+      <span class="kicker">Unggulan · Riset</span>
+      <h2><a href="#">Model AI generasi baru sudah hadir: apa yang benar-benar berubah?</a></h2>
+      <p class="standfirst">Kami membaca empat sumber utama supaya pembaca tidak perlu. Hasilnya: kemampuan apa saja yang baru, angka mana yang perlu dibaca hati-hati, dan apa artinya bagi pengguna di Indonesia.</p>
+      <span class="byline">Redaksi Kh.AI · 18.07.2026 · 6 menit baca · 4 sumber tercantum</span>
+      <div class="thumb t-lead" role="img" aria-label="Ilustrasi artikel unggulan"><span class="cap">Ilustrasi Kh.AI</span></div>
+    </article>
+
+    <aside class="kawat" aria-label="Berita terbaru">
+      <div class="kawat-head"><span class="dot" aria-hidden="true"></span> Kawat — terbaru</div>
+      <ol>
+        <li><time>09:40</time><h3><a href="#">Fitur AI baru hadir di aplikasi yang kita pakai sehari-hari</a></h3></li>
+        <li><time>08:15</time><h3><a href="#">Aturan AI di tiga kawasan mulai berjalan ke arah berbeda</a></h3></li>
+        <li><time>07:02</time><h3><a href="#">Ke mana dana AI mengalir sepanjang kuartal ini</a></h3></li>
+        <li><time>06:30</time><h3><a href="#">Penelitian penting pekan ini, dijelaskan dengan sederhana</a></h3></li>
+        <li><time>06:00</time><h3><a href="#">Siapa membangun apa di ekosistem AI Indonesia</a></h3></li>
+      </ol>
+    </aside>
+  </div>
+
+  <div class="wrap grid">
+    <article class="card" id="produk">
+      <div class="thumb t-produk" role="img" aria-label="Ilustrasi rubrik produk"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Produk</span>
+      <h3><a href="#">Fitur AI baru di aplikasi yang kita pakai sehari-hari</a></h3>
+      <p>Rangkuman singkat: apa yang baru, siapa yang bisa memakainya, dan mana yang layak dicoba.</p>
+      <span class="byline">18.07.2026 · 4 menit baca</span>
+    </article>
+    <article class="card" id="kebijakan">
+      <div class="thumb t-kebijakan" role="img" aria-label="Ilustrasi rubrik kebijakan"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Kebijakan</span>
+      <h3><a href="#">Peta aturan AI di tiga kawasan, dijelaskan dalam lima menit</a></h3>
+      <p>Fakta penting dari dokumen resmi, ditulis ulang tanpa istilah hukum yang rumit.</p>
+      <span class="byline">17.07.2026 · 5 menit baca</span>
+    </article>
+    <article class="card" id="bisnis">
+      <div class="thumb t-bisnis" role="img" aria-label="Ilustrasi rubrik bisnis"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Bisnis</span>
+      <h3><a href="#">Ke mana dana AI mengalir kuartal ini — dalam lima grafik</a></h3>
+      <p>Angka dari laporan publik, dirangkum untuk pembaca yang tidak sempat membaca 40 halaman.</p>
+      <span class="byline">17.07.2026 · 4 menit baca</span>
+    </article>
+    <article class="card" id="riset">
+      <div class="thumb t-riset" role="img" aria-label="Ilustrasi rubrik riset"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Riset</span>
+      <h3><a href="#">Penelitian penting pekan ini, dijelaskan dengan sederhana</a></h3>
+      <p>Apa temuannya, mengapa penting, dan batasan yang jarang disebut di judul berita.</p>
+      <span class="byline">16.07.2026 · 5 menit baca</span>
+    </article>
+    <article class="card">
+      <div class="thumb t-praktik" role="img" aria-label="Ilustrasi segmen Know-How"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Know-How</span>
+      <h3><a href="#">Cara tim kecil mulai memakai AI tanpa biaya besar</a></h3>
+      <p>Panduan praktis berbahasa Indonesia — dari pengalaman nyata, bukan brosur penjual.</p>
+      <span class="byline">16.07.2026 · 7 menit baca</span>
+    </article>
+    <article class="card" id="indonesia">
+      <div class="thumb t-indonesia" role="img" aria-label="Ilustrasi rubrik Indonesia"><span class="cap">Ilustrasi</span></div>
+      <span class="kicker">Indonesia</span>
+      <h3><a href="#">Siapa membangun apa di ekosistem AI Indonesia</a></h3>
+      <p>Pantauan rutin perusahaan rintisan, komunitas, dan kebijakan AI dalam negeri.</p>
+      <span class="byline">15.07.2026 · 6 menit baca</span>
+    </article>
+  </div>
+  <!-- /PLACEHOLDER CONTENT -->
+
+  <section class="segmen" id="segmen">
+    <div class="wrap">
+      <span class="kicker">Tiga cara membaca Kh.AI</span>
+      <h2>Setiap pembaca punya kebutuhan berbeda. Pilih pintumu.</h2>
+      <p class="intro">Selain berita harian per rubrik, Kh.AI punya tiga segmen dengan janji yang jelas — mau mendalami, mau langsung praktik, atau mau menjelajah lebih jauh.</p>
+      <div class="segmen-grid">
+        <div class="segmen-card" id="khatam">
+          <span class="nama">Khatam</span>
+          <span class="untuk">Untuk yang mau paham sampai tuntas</span>
+          <p>Seri mendalam satu topik, dibaca berurutan dari nol sampai benar-benar mengerti. Selesai satu seri, kamu "khatam" — bukan sekadar tahu kulitnya.</p>
+          <span class="contoh">Contoh: Khatam LLM — 7 tulisan tentang cara kerja model bahasa, dari dasar.</span>
+          <a class="lanjut" href="#">Mulai khatam →</a>
+        </div>
+        <div class="segmen-card" id="knowhow">
+          <span class="nama">Know-How</span>
+          <span class="untuk">Untuk yang mau langsung praktik</span>
+          <p>Tips, panduan langkah demi langkah, dan template siap pakai. Dibaca lima menit, dipakai hari ini juga — tanpa perlu latar belakang teknis.</p>
+          <span class="contoh">Contoh: Cara tim kecil memakai AI tanpa biaya besar.</span>
+          <a class="lanjut" href="#">Lihat panduan →</a>
+        </div>
+        <div class="segmen-card" id="hub">
+          <span class="nama">Knowledge Hub</span>
+          <span class="untuk">Untuk yang mau menjelajah lebih jauh</span>
+          <p>Kurasi pintu keluar: situs, paper, kursus, dan alat pilihan redaksi — masing-masing dengan alasan singkat kenapa layak dibuka.</p>
+          <span class="contoh">Contoh: 10 sumber belajar AI gratis yang benar-benar bagus.</span>
+          <a class="lanjut" href="#">Buka hub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="etika" id="tentang">
+    <div class="wrap">
+      <span class="kicker">Etika redaksi</span>
+      <h2>Kami menulis ulang. Kami tidak menyalin.</h2>
+      <p class="intro">Kh.AI membaca banyak sumber untuk satu peristiwa, lalu menulis artikel baru dengan kata-kata sendiri. Empat aturan ini berlaku untuk setiap artikel yang terbit — tanpa pengecualian.</p>
+      <dl>
+        <div class="prinsip">
+          <dt>Kurasi, bukan salin</dt>
+          <dd>Fakta boleh dikutip siapa saja; cara menulisnya milik penulis aslinya. Tidak ada terjemahan mentah artikel orang lain di situs ini.</dd>
+        </div>
+        <div class="prinsip">
+          <dt>Atribusi jujur</dt>
+          <dd>Setiap artikel menyebut dan menautkan sumber aslinya. Memberi kredit adalah syarat paling dasar sebuah kutipan.</dd>
+        </div>
+        <div class="prinsip">
+          <dt>Diperiksa manusia</dt>
+          <dd>AI membantu riset dan penulisan draf; manusia memeriksa fakta ke sumber utama sebelum apa pun terbit. Tidak ada artikel yang terbit otomatis.</dd>
+        </div>
+        <div class="prinsip">
+          <dt>Visual yang sah</dt>
+          <dd>Ilustrasi buatan sendiri dengan gaya khas Kh.AI, atau aset berlisensi dan Creative Commons dengan atribusi. Tidak pernah mengambil dari media lain.</dd>
+        </div>
+      </dl>
+      <p class="disclosure">KETERBUKAAN — Artikel Kh.AI disusun dengan bantuan AI, lalu disunting dan diperiksa oleh redaksi manusia. Menemukan kesalahan? Beri tahu kami — koreksi dilakukan secara terbuka.</p>
+    </div>
+  </section>
+
+  <section class="buletin" id="langganan">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Buletin</span>
+        <h2>Satu email setiap pekan, semua kabar AI yang penting.</h2>
+        <p>Rangkuman perkembangan AI dunia dan Indonesia, langsung ke kotak masuk Anda. Gratis.</p>
+      </div>
+      <div>
+        <form class="sub-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Terdaftar';">
+          <input type="email" placeholder="nama@email.com" aria-label="Alamat email" required>
+          <button type="submit">Daftar</button>
+        </form>
+        <p class="sub-note">Belum aktif — buletin mulai bersama edisi perdana.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand-sm">Kh<span class="kotak" aria-hidden="true"></span>AI</div>
+        <div>Media AI Indonesia · Jakarta</div>
+      </div>
+      <nav aria-label="Tautan kaki halaman">
+        <a href="#segmen">Khatam · Know-How · Knowledge Hub</a>
+        <a href="#tentang">Etika redaksi</a>
+        <a href="#langganan">Buletin</a>
+        <a href="mailto:redaksi@example.id">redaksi@example.id (placeholder)</a>
+      </nav>
+    </div>
+    <p class="fine">© <span id="year">2026</span> Kh.AI. Artikel ditulis ulang secara orisinal dari fakta yang diberitakan sumber tepercaya, dengan atribusi dan tautan balik. Disusun dengan bantuan AI, diperiksa manusia. Kh.AI tidak berafiliasi dengan media yang dirujuk.</p>
+  </div>
+</footer>
+
+<script>
+  // Dateline hari ini dalam Bahasa Indonesia
+  (function () {
+    var d = new Date();
+    var hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()];
+    var bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][d.getMonth()];
+    document.getElementById("dateline").textContent = hari + ", " + d.getDate() + " " + bulan + " " + d.getFullYear();
+    document.getElementById("year").textContent = d.getFullYear();
+  })();
+
+  // Tema mengikuti matahari.
+  // Mode: "auto" (default — warna ikut jam lokal pembaca) → "light" → "dark".
+  // Pilihan tersimpan di localStorage; fase dicek ulang tiap menit.
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeToggle");
+    var FASE = [
+      { sampai:  5 * 60,        key: "malam", label: "Malam" },   // 00.00–04.59
+      { sampai:  7 * 60,        key: "fajar", label: "Fajar" },   // 05.00–06.59
+      { sampai: 11 * 60,        key: "pagi",  label: "Pagi"  },   // 07.00–10.59
+      { sampai: 15 * 60,        key: "siang", label: "Siang" },   // 11.00–14.59
+      { sampai: 18 * 60,        key: "sore",  label: "Sore"  },   // 15.00–17.59
+      { sampai: 19 * 60 + 30,   key: "senja", label: "Senja" },   // 18.00–19.29
+      { sampai: 24 * 60,        key: "malam", label: "Malam" }    // 19.30–23.59
+    ];
+    function faseSekarang() {
+      var d = new Date();
+      var menit = d.getHours() * 60 + d.getMinutes();
+      for (var i = 0; i < FASE.length; i++) {
+        if (menit < FASE[i].sampai) return FASE[i];
+      }
+      return FASE[0];
+    }
+    function mode() {
+      var m = localStorage.getItem("khai-mode");
+      return (m === "light" || m === "dark") ? m : "auto";
+    }
+    function terapkan() {
+      var m = mode();
+      if (m === "auto") {
+        var f = faseSekarang();
+        root.dataset.waktu = f.key;
+        delete root.dataset.theme;
+        btn.textContent = "Otomatis · " + f.label;
+      } else {
+        root.dataset.theme = m;
+        delete root.dataset.waktu;
+        btn.textContent = (m === "light") ? "Terang" : "Gelap";
+      }
+    }
+    btn.addEventListener("click", function () {
+      var urutan = { auto: "light", light: "dark", dark: "auto" };
+      localStorage.setItem("khai-mode", urutan[mode()]);
+      terapkan();
+    });
+    localStorage.removeItem("khai-theme"); // kunci lama, tidak dipakai lagi
+    terapkan();
+    setInterval(terapkan, 60000);
+  })();
+</script>
+
+</body>
+</html>
